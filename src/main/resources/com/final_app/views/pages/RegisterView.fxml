@@ -29,22 +29,22 @@
 
         <VBox spacing="8">
             <Label text="Username" styleClass="b2, primary" />
-            <TextField fx:id="txtUsername" promptText="Choose a username" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1"/>
+            <TextField fx:id="txtUsername" promptText="Choose a username" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1"/>
         </VBox>
 
         <VBox spacing="8">
             <Label text="Email Address" styleClass="b2, primary" />
-            <TextField fx:id="txtEmail" promptText="Enter your email" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1"/>
+            <TextField fx:id="txtEmail" promptText="Enter your email" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1"/>
         </VBox>
 
         <VBox spacing="8">
             <Label text="Password" styleClass="b2, primary" />
-            <PasswordField fx:id="txtPassword" promptText="Create a password" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1" />
+            <PasswordField fx:id="txtPassword" promptText="Create a password" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1" />
         </VBox>
 
         <VBox spacing="8">
             <Label text="Confirm Password" styleClass="b2, primary" />
-            <PasswordField fx:id="txtConfirmPassword" promptText="Enter password again" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1" />
+            <PasswordField fx:id="txtConfirmPassword" promptText="Enter password again" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1" />
         </VBox>
 
         <Label fx:id="lblError" styleClass="b3" textFill="#e74c3c" wrapText="true" alignment="CENTER" />

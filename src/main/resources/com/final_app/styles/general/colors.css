@@ -43,6 +43,10 @@
     -fx-border-color: white;
 }
 
+.border-light-soft{
+    -fx-border-color: #9896b6;
+}
+
 .text-light{
     -fx-text-fill: white;
 }

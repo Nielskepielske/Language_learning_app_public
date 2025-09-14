@@ -1,0 +1,77 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.3.0
+Build-Jdk-Spec: 24
+Class-Path: libs/javafx-controls-21.jar libs/javafx-controls-21-linux.ja
+ r libs/javafx-graphics-21.jar libs/javafx-graphics-21-linux.jar libs/ja
+ vafx-base-21.jar libs/javafx-base-21-linux.jar libs/javafx-fxml-21.jar 
+ libs/javafx-fxml-21-linux.jar libs/formsfx-core-11.6.0.jar libs/junit-j
+ upiter-api-5.10.2.jar libs/opentest4j-1.3.0.jar libs/junit-platform-com
+ mons-1.10.2.jar libs/apiguardian-api-1.1.2.jar libs/mvvmfx-1.8.0.jar li
+ bs/typetools-0.6.1.jar libs/doc-annotations-0.2.jar libs/slf4j-api-2.0.
+ 10.jar libs/logback-classic-1.4.14.jar libs/logback-core-1.4.14.jar lib
+ s/okhttp-5.0.0-alpha.14.jar libs/okio-jvm-3.9.0.jar libs/kotlin-stdlib-
+ 1.9.23.jar libs/annotations-13.0.jar libs/gson-2.10.1.jar libs/javafx-m
+ edia-21.jar libs/javafx-media-21-linux.jar libs/sqlite-jdbc-3.41.2.2.ja
+ r libs/batik-transcoder-1.18.jar libs/batik-anim-1.18.jar libs/batik-cs
+ s-1.18.jar libs/batik-ext-1.18.jar libs/batik-parser-1.18.jar libs/bati
+ k-svg-dom-1.18.jar libs/batik-awt-util-1.18.jar libs/xmlgraphics-common
+ s-2.10.jar libs/commons-io-2.11.0.jar libs/commons-logging-1.0.4.jar li
+ bs/batik-bridge-1.18.jar libs/batik-script-1.18.jar libs/batik-dom-1.18
+ .jar libs/xml-apis-1.4.01.jar libs/batik-gvt-1.18.jar libs/batik-shared
+ -resources-1.18.jar libs/batik-svggen-1.18.jar libs/batik-util-1.18.jar
+  libs/batik-constants-1.18.jar libs/batik-i18n-1.18.jar libs/batik-xml-
+ 1.18.jar libs/xml-apis-ext-1.3.04.jar libs/batik-codec-1.16.jar libs/go
+ ogle-cloud-firestore-3.30.12.jar libs/google-cloud-core-grpc-2.38.1.jar
+  libs/google-http-client-1.44.1.jar libs/httpclient-4.5.14.jar libs/htt
+ pcore-4.4.16.jar libs/grpc-context-1.62.2.jar libs/opencensus-contrib-h
+ ttp-util-0.31.1.jar libs/error_prone_annotations-2.36.0.jar libs/proto-
+ google-cloud-firestore-v1-3.21.3.jar libs/proto-google-cloud-firestore-
+ bundle-v1-3.21.3.jar libs/auto-value-annotations-1.10.4.jar libs/jsr305
+ -3.0.2.jar libs/api-common-2.31.1.jar libs/j2objc-annotations-3.0.0.jar
+  libs/grpc-protobuf-1.62.2.jar libs/grpc-protobuf-lite-1.62.2.jar libs/
+ proto-google-common-protos-2.39.1.jar libs/opencensus-api-0.31.1.jar li
+ bs/grpc-api-1.62.2.jar libs/gax-grpc-2.48.1.jar libs/grpc-inprocess-1.6
+ 2.2.jar libs/grpc-core-1.62.2.jar libs/grpc-alts-1.62.2.jar libs/grpc-g
+ rpclb-1.62.2.jar libs/conscrypt-openjdk-uber-2.5.2.jar libs/grpc-auth-1
+ .62.2.jar libs/grpc-netty-shaded-1.62.2.jar libs/grpc-util-1.62.2.jar l
+ ibs/perfmark-api-0.27.0.jar libs/grpc-googleapis-1.62.2.jar libs/grpc-x
+ ds-1.62.2.jar libs/opencensus-proto-0.2.0.jar libs/gax-httpjson-2.48.1.
+ jar libs/google-http-client-gson-1.44.1.jar libs/guava-33.1.0-jre.jar l
+ ibs/failureaccess-1.0.2.jar libs/listenablefuture-9999.0-empty-to-avoid
+ -conflict-with-guava.jar libs/checker-qual-3.49.0.jar libs/threetenbp-1
+ .7.0.jar libs/grpc-stub-1.62.2.jar libs/animal-sniffer-annotations-1.24
+ .jar libs/google-auth-library-credentials-1.23.0.jar libs/proto-google-
+ iam-v1-1.34.1.jar libs/opentelemetry-api-1.47.0.jar libs/opentelemetry-
+ context-1.47.0.jar libs/opentelemetry-grpc-1.6-2.1.0-alpha.jar libs/ope
+ ntelemetry-instrumentation-api-2.1.0.jar libs/opentelemetry-extension-i
+ ncubator-1.35.0-alpha.jar libs/opentelemetry-semconv-1.29.0-alpha.jar l
+ ibs/opentelemetry-instrumentation-api-incubator-2.1.0-alpha.jar libs/op
+ entelemetry-sdk-1.47.0.jar libs/opentelemetry-sdk-common-1.47.0.jar lib
+ s/opentelemetry-sdk-trace-1.47.0.jar libs/opentelemetry-sdk-logs-1.47.0
+ .jar libs/opentelemetry-sdk-metrics-1.47.0.jar libs/exporter-metrics-0.
+ 33.0.jar libs/google-cloud-monitoring-3.45.0.jar libs/proto-google-clou
+ d-monitoring-v3-3.45.0.jar libs/annotations-4.1.1.4.jar libs/grpc-servi
+ ces-1.62.2.jar libs/re2j-1.7.jar libs/commons-codec-1.18.0.jar libs/sha
+ red-resourcemapping-0.33.0.jar libs/javax.annotation-api-1.3.2.jar libs
+ /google-cloud-core-2.38.1.jar libs/firebase-admin-9.4.3.jar libs/google
+ -api-client-2.4.0.jar libs/google-oauth-client-1.36.0.jar libs/google-h
+ ttp-client-apache-v2-1.44.1.jar libs/google-api-client-gson-2.4.0.jar l
+ ibs/google-cloud-storage-2.39.0.jar libs/google-http-client-jackson2-1.
+ 44.1.jar libs/google-api-services-storage-v1-rev20240319-2.0.0.jar libs
+ /google-cloud-core-http-2.38.1.jar libs/google-http-client-appengine-1.
+ 44.1.jar libs/proto-google-cloud-storage-v2-2.39.0-alpha.jar libs/grpc-
+ google-cloud-storage-v2-2.39.0-alpha.jar libs/gapic-google-cloud-storag
+ e-v2-2.39.0-alpha.jar libs/jackson-core-2.17.1.jar libs/grpc-rls-1.62.2
+ .jar libs/netty-codec-http-4.1.116.Final.jar libs/netty-common-4.1.116.
+ Final.jar libs/netty-buffer-4.1.116.Final.jar libs/netty-codec-4.1.116.
+ Final.jar libs/netty-handler-4.1.116.Final.jar libs/netty-resolver-4.1.
+ 116.Final.jar libs/netty-transport-native-unix-common-4.1.116.Final.jar
+  libs/netty-transport-4.1.116.Final.jar libs/httpclient5-5.3.1.jar libs
+ /httpcore5-5.2.4.jar libs/httpcore5-h2-5.2.4.jar libs/slf4j-simple-1.7.
+ 32.jar libs/h2-2.2.224.jar libs/HikariCP-5.1.0.jar libs/java-dotenv-5.2
+ .2.jar libs/protobuf-java-4.28.2.jar libs/protobuf-java-util-3.25.3.jar
+  libs/gax-2.66.0.jar libs/google-auth-library-oauth2-http-1.35.0.jar li
+ bs/mp3spi-1.9.5.4.jar libs/tritonus-share-0.3.7.4.jar libs/jlayer-1.0.1
+ .4.jar libs/junit-3.8.2.jar libs/jave-core-3.5.0.jar
+Main-Class: com.final_app.Main
+
