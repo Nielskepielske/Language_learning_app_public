@@ -56,3 +56,4 @@ data/*.db
 ##Installer files
 *.msi
 *.deb
+*.log
