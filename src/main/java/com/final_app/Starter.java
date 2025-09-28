@@ -8,6 +8,7 @@ import com.final_app.scopes.ChatScope;
 import com.final_app.services.AppService;
 import com.final_app.services.DataSynchronizeService;
 import com.final_app.tools.ApiKeyManager;
+import com.final_app.tools.ExecutorServiceManager;
 import com.final_app.tools.KeyManager;
 import com.final_app.tools.SessionManager;
 import com.final_app.tools.StyleLoader;
@@ -168,9 +169,9 @@ public class Starter extends Application {
 
   @Override
   public void stop() {
-    Thread.getAllStackTraces().keySet().forEach(t ->
-            System.out.println(t.getName() + " (daemon=" + t.isDaemon() + ")")
-    );
+    ExecutorServiceManager.getInstance().shutdownAll();
+    Thread.getAllStackTraces().keySet()
+        .forEach(t -> System.out.println(t.getName() + " (daemon=" + t.isDaemon() + ")"));
     User currentUser = AppService.getInstance().getCurrentUser();
     AppService.getInstance().getDataSynchronizeService().synchronizeDB(currentUser,
         DataSynchronizeService.SyncType.LOCAL_TO_ONLINE);

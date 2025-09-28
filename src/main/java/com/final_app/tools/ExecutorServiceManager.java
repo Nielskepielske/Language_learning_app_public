@@ -5,25 +5,50 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ScheduledExecutorService; // Added for clarity with ScheduledThreadPool
 
 public class ExecutorServiceManager {
 
-  private final List<ExecutorService> executorServices;
-  private static final long DEFAULT_SHUTDOWN_TIMEOUT_SECONDS = 30; // Default timeout for graceful shutdown
+  // 1. Private static instance of the class
+  private static ExecutorServiceManager instance;
 
-  public ExecutorServiceManager() {
+  // 2. Private constructor to prevent direct instantiation
+  private ExecutorServiceManager() {
     this.executorServices = new ArrayList<>();
+    // Optional: Register a shutdown hook immediately when the singleton is created
+    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+      System.out.println(
+          "\nApplication shutdown hook activated (from Singleton Manager). Initiating graceful shutdown of all ExecutorServices.");
+      shutdownAll(20, TimeUnit.SECONDS); // Give it a generous timeout
+      System.out.println("All ExecutorServices handled by shutdown hook (from Singleton Manager).");
+    }));
   }
+
+  // 3. Public static method to get the instance
+  public static synchronized ExecutorServiceManager getInstance() {
+    if (instance == null) {
+      instance = new ExecutorServiceManager();
+    }
+    return instance;
+  }
+
+  private final List<ExecutorService> executorServices;
+  private static final long DEFAULT_SHUTDOWN_TIMEOUT_SECONDS = 30;
 
   /**
    * Creates and registers a new fixed-size thread pool.
    *
    * @param poolSize The number of threads in the pool.
+   * @param name     Optional name for the pool, useful for debugging.
    * @return The created ExecutorService.
    */
   public ExecutorService createAndRegisterFixedThreadPool(int poolSize) {
-    ExecutorService executorService = Executors.newFixedThreadPool(poolSize);
+    // Consider using ThreadFactory for better naming and diagnostics
+    ExecutorService executorService = Executors.newFixedThreadPool(poolSize,
+        r -> new Thread(r,
+            "FixedThreadPool-" + poolSize + "-" + Thread.currentThread().getName() + "-" + System.nanoTime()));
     executorServices.add(executorService);
+    System.out.println("Registered FixedThreadPool with size " + poolSize);
     return executorService;
   }
 
@@ -33,8 +58,10 @@ public class ExecutorServiceManager {
    * @return The created ExecutorService.
    */
   public ExecutorService createAndRegisterCachedThreadPool() {
-    ExecutorService executorService = Executors.newCachedThreadPool();
+    ExecutorService executorService = Executors.newCachedThreadPool(
+        r -> new Thread(r, "CachedThreadPool-" + Thread.currentThread().getName() + "-" + System.nanoTime()));
     executorServices.add(executorService);
+    System.out.println("Registered CachedThreadPool.");
     return executorService;
   }
 
@@ -44,8 +71,10 @@ public class ExecutorServiceManager {
    * @return The created ExecutorService.
    */
   public ExecutorService createAndRegisterSingleThreadExecutor() {
-    ExecutorService executorService = Executors.newSingleThreadExecutor();
+    ExecutorService executorService = Executors.newSingleThreadExecutor(
+        r -> new Thread(r, "SingleThreadExecutor-" + Thread.currentThread().getName() + "-" + System.nanoTime()));
     executorServices.add(executorService);
+    System.out.println("Registered SingleThreadExecutor.");
     return executorService;
   }
 
@@ -55,9 +84,12 @@ public class ExecutorServiceManager {
    * @param corePoolSize The number of threads in the pool.
    * @return The created ScheduledExecutorService.
    */
-  public ExecutorService createAndRegisterScheduledThreadPool(int corePoolSize) {
-    ExecutorService executorService = Executors.newScheduledThreadPool(corePoolSize);
+  public ScheduledExecutorService createAndRegisterScheduledThreadPool(int corePoolSize) {
+    ScheduledExecutorService executorService = Executors.newScheduledThreadPool(corePoolSize,
+        r -> new Thread(r,
+            "ScheduledThreadPool-" + corePoolSize + "-" + Thread.currentThread().getName() + "-" + System.nanoTime()));
     executorServices.add(executorService);
+    System.out.println("Registered ScheduledThreadPool with size " + corePoolSize);
     return executorService;
   }
 
@@ -71,43 +103,31 @@ public class ExecutorServiceManager {
   public void registerExecutorService(ExecutorService executorService) {
     if (executorService != null) {
       executorServices.add(executorService);
+      System.out.println("Registered external ExecutorService.");
     }
   }
 
-  /**
-   * Initiates a graceful shutdown of all registered ExecutorServices.
-   * It attempts to terminate previously submitted tasks, but does not accept new
-   * tasks.
-   * Waits for a default timeout for tasks to complete.
-   */
   public void shutdownAll() {
     shutdownAll(DEFAULT_SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
   }
 
-  /**
-   * Initiates a graceful shutdown of all registered ExecutorServices.
-   * It attempts to terminate previously submitted tasks, but does not accept new
-   * tasks.
-   *
-   * @param timeout The maximum time to wait for tasks to complete.
-   * @param unit    The time unit of the timeout argument.
-   */
   public void shutdownAll(long timeout, TimeUnit unit) {
-    System.out.println("Initiating graceful shutdown for all ExecutorServices...");
+    System.out.println("Initiating graceful shutdown for all " + executorServices.size() + " ExecutorServices...");
+    // Step 1: Request shutdown for all services
     for (ExecutorService executorService : executorServices) {
       if (executorService != null && !executorService.isShutdown()) {
-        executorService.shutdown(); // Disable new tasks from being submitted
+        executorService.shutdown();
       }
     }
 
-    // Wait for all tasks to complete execution after shutdown request
+    // Step 2: Wait for termination of each service
     for (ExecutorService executorService : executorServices) {
       if (executorService != null) {
         try {
           if (!executorService.awaitTermination(timeout, unit)) {
             System.err.println("ExecutorService did not terminate gracefully within " + timeout + " " + unit
                 + ". Forcing shutdown...");
-            executorService.shutdownNow(); // Cancel currently executing tasks
+            executorService.shutdownNow(); // Attempt to interrupt actively running tasks
             // Wait a bit longer for tasks in progress to respond to interruption
             if (!executorService.awaitTermination(timeout, unit)) {
               System.err.println(
@@ -116,7 +136,7 @@ public class ExecutorServiceManager {
           }
         } catch (InterruptedException ie) {
           System.err.println("Shutdown interrupted for an ExecutorService. Forcing shutdown...");
-          executorService.shutdownNow(); // (Re-)Cancel currently executing tasks
+          executorService.shutdownNow();
           Thread.currentThread().interrupt(); // Preserve interrupt status
         }
       }
@@ -124,15 +144,9 @@ public class ExecutorServiceManager {
     System.out.println("All ExecutorServices shutdown process completed.");
   }
 
-  /**
-   * Forcibly shuts down all registered ExecutorServices immediately.
-   * Attempts to stop all actively executing tasks, halts the processing of
-   * waiting tasks,
-   * and returns a list of the tasks that were awaiting execution.
-   * Use with caution as it can lead to unpredictable application state.
-   */
   public void shutdownAllNow() {
-    System.out.println("Initiating immediate shutdown (shutdownNow) for all ExecutorServices...");
+    System.out.println(
+        "Initiating immediate shutdown (shutdownNow) for all " + executorServices.size() + " ExecutorServices...");
     for (ExecutorService executorService : executorServices) {
       if (executorService != null && !executorService.isShutdown()) {
         List<Runnable> awaitingTasks = executorService.shutdownNow();
@@ -141,90 +155,5 @@ public class ExecutorServiceManager {
       }
     }
     System.out.println("All ExecutorServices immediate shutdown process completed.");
-  }
-
-  public static void main(String[] args) {
-    ExecutorServiceManager manager = new ExecutorServiceManager();
-
-    // Create and manage a fixed thread pool
-    ExecutorService fixedThreadPool = manager.createAndRegisterFixedThreadPool(5);
-    System.out.println("Fixed Thread Pool created.");
-
-    // Submit some tasks to the fixed thread pool
-    for (int i = 0; i < 10; i++) {
-      final int taskId = i;
-      fixedThreadPool.submit(() -> {
-        try {
-          System.out.println("Task " + taskId + " (Fixed) starting...");
-          Thread.sleep(1000 + (long) (Math.random() * 2000)); // Simulate work
-          System.out.println("Task " + taskId + " (Fixed) finished.");
-        } catch (InterruptedException e) {
-          System.out.println("Task " + taskId + " (Fixed) interrupted.");
-          Thread.currentThread().interrupt();
-        }
-      });
-    }
-
-    // Create and manage a single thread executor
-    ExecutorService singleThreadExecutor = manager.createAndRegisterSingleThreadExecutor();
-    System.out.println("Single Thread Executor created.");
-
-    // Submit some tasks to the single thread executor
-    singleThreadExecutor.submit(() -> {
-      try {
-        System.out.println("Task A (Single) starting...");
-        Thread.sleep(3000); // Simulate work
-        System.out.println("Task A (Single) finished.");
-      } catch (InterruptedException e) {
-        System.out.println("Task A (Single) interrupted.");
-        Thread.currentThread().interrupt();
-      }
-    });
-    singleThreadExecutor.submit(() -> {
-      try {
-        System.out.println("Task B (Single) starting...");
-        Thread.sleep(1500); // Simulate work
-        System.out.println("Task B (Single) finished.");
-      } catch (InterruptedException e) {
-        System.out.println("Task B (Single) interrupted.");
-        Thread.currentThread().interrupt();
-      }
-    });
-
-    // In a real application, you would perform your main logic here.
-    // For this example, we'll wait a bit before shutting down.
-    try {
-      Thread.sleep(5000); // Allow some tasks to start/finish
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
-
-    // Shut down all managed ExecutorServices gracefully
-    manager.shutdownAll(10, TimeUnit.SECONDS);
-
-    System.out.println("\n--- Demonstration of shutdownNow ---");
-    ExecutorServiceManager manager2 = new ExecutorServiceManager();
-    ExecutorService testPool = manager2.createAndRegisterFixedThreadPool(2);
-    for (int i = 0; i < 5; i++) {
-      final int taskId = i;
-      testPool.submit(() -> {
-        try {
-          System.out.println("Test Task " + taskId + " starting...");
-          Thread.sleep(5000); // Long-running task
-          System.out.println("Test Task " + taskId + " finished.");
-        } catch (InterruptedException e) {
-          System.out.println("Test Task " + taskId + " interrupted.");
-          Thread.currentThread().interrupt();
-        }
-      });
-    }
-
-    try {
-      Thread.sleep(1000); // Let a few tasks start
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    }
-
-    manager2.shutdownAllNow(); // Force immediate shutdown
   }
 }
