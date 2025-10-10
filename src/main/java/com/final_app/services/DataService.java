@@ -582,6 +582,9 @@ public class DataService {
             Language malaise = new Language(european.getId(), "Malaise", "ms", "#1BF834", 10000);
             languageRepository.addLanguage(malaise);
 
+            Language polish = new Language(european.getId(), "Polish", "pl", Color.BLUE.getValue(), 10000);
+            languageRepository.addLanguage(polish);
+
             // Language levels are initialized by DatabaseManager
         }catch (Exception e){
             e.printStackTrace();

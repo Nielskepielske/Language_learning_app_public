@@ -82,6 +82,7 @@ public class PromptBarView extends HBox {
                             throw new RuntimeException(ex);
                         }
                     });
+                    t.setDaemon(true);
                     t.start();
 
                 }else{

@@ -1,6 +1,5 @@
 package com.final_app.globals;
 
-import java.lang.foreign.GroupLayout;
 
 public enum Roles {
     EVALUATOR("Evaluate the incoming message, give it a score, rate the grammar and vocabulary. Evaluate the responses of the user and compare how well it fitted in the conversation."),

@@ -111,7 +111,7 @@ public class SelectableComponent<T> extends HBox {
         this.setMinWidth(200);
 
 
-        this.getStyleClass().addAll("border-2", "border-light", "align-center-left");
+        this.getStyleClass().addAll("border-2", "border-light-soft", "align-center-left");
 
         lblLargeText.getStyleClass().addAll("primary");
 

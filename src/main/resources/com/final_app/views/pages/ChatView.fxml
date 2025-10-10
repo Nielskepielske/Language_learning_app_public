@@ -37,7 +37,7 @@
                 </VBox>
             </HBox>
             <VBox fx:id="scenarioBox"/>
-            <VBox styleClass="card, border-1, border-light" spacing="15">
+            <VBox styleClass="card" spacing="15">
                 <VBox fx:id="messageBox" styleClass="p-2" minHeight="100" spacing="15"/>
                 <Region styleClass="border-bottom-1, border-light"/>
 

@@ -29,12 +29,12 @@
 
         <VBox spacing="8">
             <Label text="Email Address" styleClass="b2, primary" />
-            <TextField fx:id="txtEmail" promptText="Enter your email" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1"/>
+            <TextField fx:id="txtEmail" promptText="Enter your email" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1"/>
         </VBox>
 
         <VBox spacing="8">
             <Label text="Password" styleClass="b2, primary" />
-            <PasswordField fx:id="txtPassword" promptText="Enter your password" styleClass="textfield-modern, bg-dark-lighter, border-light, border-1" />
+            <PasswordField fx:id="txtPassword" promptText="Enter your password" styleClass="textfield-modern, bg-dark-lighter, border-light-soft, border-1" />
         </VBox>
 
         <HBox alignment="CENTER_LEFT">

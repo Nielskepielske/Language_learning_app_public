@@ -1,5 +1,6 @@
 package com.final_app.animation.tempo;
 
+import com.final_app.tools.TranslationManager;
 import javafx.animation.Interpolator;
 
 public class BounceInterpolator extends Interpolator {

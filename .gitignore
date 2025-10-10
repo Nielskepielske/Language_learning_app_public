@@ -39,12 +39,21 @@ build/
 
 ## ENV ###
 *.env
+*.env-old
 
-## MP3 ###
+## AUDIO ###
 *.mp3
+*.wav
 
 ## json ###
 serviceAccount.json
 
 ## Database files ##
 *.db
+data/
+data/*.db
+
+##Installer files
+*.msi
+*.deb
+*.log
