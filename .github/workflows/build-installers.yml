@@ -160,81 +160,82 @@ jobs:
         name: linux-installer
         path: '*.deb'
 
-  build-fedora:
-    runs-on: ubuntu-latest
-    container: fedora:latest
-    
-    steps:
-    - name: Install required packages
-      run: |
-        dnf install -y java-21-openjdk java-21-openjdk-devel maven git wget unzip rpm-build
-    
-    - name: Checkout code
-      uses: actions/checkout@v4
-    
-    - name: Set JAVA_HOME
-      run: echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk" >> $GITHUB_ENV
-    
-    - name: Download JavaFX jmods
-      run: |
-        wget https://download2.gluonhq.com/openjfx/21.0.5/openjfx-21.0.5_linux-x64_bin-jmods.zip
-        unzip openjfx-21.0.5_linux-x64_bin-jmods.zip
-        mv javafx-jmods-21.0.5 javafx-jmods
-    
-    - name: Verify paths
-      run: |
-        echo "JAVA_HOME: $JAVA_HOME"
-        echo "Java version:"
-        $JAVA_HOME/bin/java -version
-        echo "JMods location:"
-        ls -la $JAVA_HOME/jmods/ | head -n 10
-        echo "JavaFX jmods:"
-        ls -la javafx-jmods/
-        echo "Maven JAR location (after build):"
-    
-    - name: Build with Maven
-      run: mvn clean package -DskipTests
-    
-    - name: Verify JAR exists
-      run: |
-        echo "Target directory contents:"
-        ls -la target/
-        if [ ! -f "target/final_app-1.0-SNAPSHOT.jar" ]; then
-          echo "ERROR: JAR file not found!"
-          exit 1
-        fi
-    
-    - name: Create runtime image
-      run: |
-        $JAVA_HOME/bin/jlink \
-          --module-path $JAVA_HOME/jmods:javafx-jmods \
-          --add-modules java.base,java.logging,java.sql,java.naming,javafx.controls,javafx.fxml,javafx.media,jdk.zipfs,java.net.http,jdk.crypto.ec \
-          --output target/LanguageLearningApp-runtime \
-          --strip-debug \
-          --compress=2 \
-          --no-header-files \
-          --no-man-pages
-    
-    - name: Create Fedora RPM installer
-      run: |
-        $JAVA_HOME/bin/jpackage \
-          --name LanguageLearningApp \
-          --input target \
-          --main-jar final_app-1.0-SNAPSHOT.jar \
-          --main-class com.final_app.Main \
-          --type rpm \
-          --icon src/main/resources/com/final_app/icons/appIcon_t.png \
-          --runtime-image target/LanguageLearningApp-runtime \
-          --java-options "--enable-preview --enable-native-access=javafx.graphics"
-    
-    - name: Upload Fedora installer
-      uses: actions/upload-artifact@v4
-      with:
-        name: fedora-installer
-        path: '*.rpm'
+  # build-fedora:
+  #   runs-on: ubuntu-latest
+  #   container: fedora:latest
+  #
+  #   steps:
+  #   - name: Install required packages
+  #     run: |
+  #       dnf install -y java-21-openjdk java-21-openjdk-devel maven git wget unzip rpm-build
+  #
+  #   - name: Checkout code
+  #     uses: actions/checkout@v4
+  #
+  #   - name: Set JAVA_HOME
+  #     run: echo "JAVA_HOME=/usr/lib/jvm/java-21-openjdk" >> $GITHUB_ENV
+  #
+  #   - name: Download JavaFX jmods
+  #     run: |
+  #       wget https://download2.gluonhq.com/openjfx/21.0.5/openjfx-21.0.5_linux-x64_bin-jmods.zip
+  #       unzip openjfx-21.0.5_linux-x64_bin-jmods.zip
+  #       mv javafx-jmods-21.0.5 javafx-jmods
+  #
+  #   - name: Verify paths
+  #     run: |
+  #       echo "JAVA_HOME: $JAVA_HOME"
+  #       echo "Java version:"
+  #       $JAVA_HOME/bin/java -version
+  #       echo "JMods location:"
+  #       ls -la $JAVA_HOME/jmods/ | head -n 10
+  #       echo "JavaFX jmods:"
+  #       ls -la javafx-jmods/
+  #       echo "Maven JAR location (after build):"
+  #
+  #   - name: Build with Maven
+  #     run: mvn clean package -DskipTests
+  #
+  #   - name: Verify JAR exists
+  #     run: |
+  #       echo "Target directory contents:"
+  #       ls -la target/
+  #       if [ ! -f "target/final_app-1.0-SNAPSHOT.jar" ]; then
+  #         echo "ERROR: JAR file not found!"
+  #         exit 1
+  #       fi
+  #
+  #   - name: Create runtime image
+  #     run: |
+  #       $JAVA_HOME/bin/jlink \
+  #         --module-path $JAVA_HOME/jmods:javafx-jmods \
+  #         --add-modules java.base,java.logging,java.sql,java.naming,javafx.controls,javafx.fxml,javafx.media,jdk.zipfs,java.net.http,jdk.crypto.ec \
+  #         --output target/LanguageLearningApp-runtime \
+  #         --strip-debug \
+  #         --compress=2 \
+  #         --no-header-files \
+  #         --no-man-pages
+  #
+  #   - name: Create Fedora RPM installer
+  #     run: |
+  #       $JAVA_HOME/bin/jpackage \
+  #         --name LanguageLearningApp \
+  #         --input target \
+  #         --main-jar final_app-1.0-SNAPSHOT.jar \
+  #         --main-class com.final_app.Main \
+  #         --type rpm \
+  #         --icon src/main/resources/com/final_app/icons/appIcon_t.png \
+  #         --runtime-image target/LanguageLearningApp-runtime \
+  #         --java-options "--enable-preview --enable-native-access=javafx.graphics"
+  #
+  #   - name: Upload Fedora installer
+  #     uses: actions/upload-artifact@v4
+  #     with:
+  #       name: fedora-installer
+  #       path: '*.rpm'
 
   create-release:
-    needs: [build-windows, build-linux, build-fedora]
+    #needs: [build-windows, build-linux, build-fedora]
+    needs: [build-windows, build-linux]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     
